@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ 2 - Trắc nghiệm & Tự luận</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)'], ['$', '$']],
+                displayMath: [['\\[', '\\]'], ['$$', '$$']],
+                packages: {'[+]': ['color']}
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 1.1rem; line-height: 1.6; background-color: #f3f4f6;}
+        .solution-box { display: none; margin-top: 15px; padding: 15px; background-color: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 4px; }
+        .solution-box.show { display: block; animation: fadeIn 0.5s; }
+        .correct-text { color: #16a34a; font-weight: bold; }
+        .wrong-text { color: #dc2626; font-weight: bold; }
+        .radio-custom:checked + label { font-weight: bold; color: #1e3a8a; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .sticky-footer { position: fixed; bottom: 0; left: 0; right: 0; background: white; box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1); z-index: 50; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        input[type="text"], input[type="number"], textarea { font-family: 'Times New Roman', Times, serif; }
+        .placeholder-img { background: #e5e7eb; border: 2px dashed #9ca3af; display: flex; align-items: center; justify-content: center; height: 200px; max-width: 400px; color: #4b5563; font-style: italic;}
+    </style>
+</head>
+<body class="pb-32">
+
+<div class="max-w-5xl mx-auto bg-white p-8 mt-6 shadow-xl rounded-lg mb-10">
+    <!-- Header -->
+    <div class="text-center mb-10">
+        <div class="inline-block border-2 border-blue-800 rounded-xl px-12 py-3">
+            <h1 class="text-4xl font-bold text-blue-800">ĐỀ 2</h1>
+        </div>
+    </div>
+
+    <div id="quiz-content"></div>
+</div>
+
+<!-- Sticky Footer for Actions -->
+<div class="sticky-footer" id="action-bar">
+    <div class="text-gray-700">
+        <span class="font-bold">Trạng thái:</span> <span id="save-status" class="text-green-600">Đã lưu tự động</span>
+    </div>
+    <div class="flex items-center gap-4">
+        <div id="final-score" class="hidden text-2xl font-bold text-red-600"></div>
+        <button id="submit-btn" onclick="confirmSubmit()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-8 rounded-lg shadow transition duration-300">
+            KẾT THÚC
+        </button>
+    </div>
+</div>
+
+<script>
+    // --- DỮ LIỆU ĐỀ THI ---
+    const examData = {
+        part1: {
+            title: "PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN",
+            subtitle: "CÂU HỎI TRẮC NGHIỆM",
+            scorePerQuestion: 0.25,
+            questions: [
+                { id: "p1_1", label: "Câu 1:", text: "[NB] Họ nguyên hàm của hàm số \\( f(x) = 3x^2 + \\cos x \\) là", options: ["A. \\( x^3 + \\cos x + C \\).", "B. \\( x^3 + \\sin x + C \\).", "C. \\( x^3 - \\cos x + C \\).", "D. \\( 3x^3 - \\sin x + C \\)."], correct: 1, solution: "Ta có \\( \\int (3x^2 + \\cos x)dx = \\int 3x^2 dx + \\int \\cos x dx = x^3 + \\sin x + C \\). Chọn B." },
+                { id: "p1_2", label: "Câu 2:", text: "[NB] Cho \\( \\int_{-2}^{3} f(x)dx = 10 \\), \\( F(x) \\) là một nguyên hàm của hàm số \\( f(x) \\) trên đoạn \\([-2;3]\\), \\( F(3) = -8 \\). Tính giá trị của \\( F(-2) \\).", options: ["A. 2.", "B. -18.", "C. -2.", "D. 18."], correct: 1, solution: "Ta có \\( \\int_{-2}^{3} f(x)dx = F(3) - F(-2) \\)<br>\\( \\Rightarrow 10 = -8 - F(-2) \\)<br>\\( \\Rightarrow F(-2) = -8 - 10 = -18 \\). Chọn B." },
+                { id: "p1_3", label: "Câu 3:", text: "[NB] Trong không gian \\( Oxyz \\), cho mặt phẳng \\( (P): 3x - 4y - z - 2 = 0 \\). Vectơ nào dưới đây là một vectơ pháp tuyến của \\( (P) \\)?", options: ["A. \\( \\overrightarrow{n_2} = (3; 2; -2) \\).", "B. \\( \\overrightarrow{n_4} = (3; -4; -1) \\).", "C. \\( \\overrightarrow{n_1} = (2; -1; -2) \\).", "D. \\( \\overrightarrow{n_3} = (3; 2; -1) \\)."], correct: 1, solution: "Mặt phẳng \\( (P): Ax + By + Cz + D = 0 \\) có một vectơ pháp tuyến là \\( \\overrightarrow{n} = (A; B; C) \\).<br>Vậy mặt phẳng \\( (P): 3x - 4y - z - 2 = 0 \\) có VTPT là \\( \\overrightarrow{n} = (3; -4; -1) \\). Chọn B." },
+                { id: "p1_4", label: "Câu 4:", text: "[NB] Cho hai biến cố \\( A \\) và \\( B \\) có \\( P(B) = 0,8 \\) và \\( P(A|B) = 0,25 \\). Xác suất của biến cố \\( A \\) giao \\( B \\) là", options: ["A. 0,1.", "B. 0,2.", "C. 0,25.", "D. 0,4."], correct: 1, solution: "Theo công thức nhân xác suất (xác suất có điều kiện):<br>\\( P(AB) = P(B) \\cdot P(A|B) = 0,8 \\cdot 0,25 = 0,2 \\). Chọn B." },
+                { id: "p1_5", label: "Câu 5:", text: "[NB] Trong không gian \\( Oxyz \\), mặt cầu có tâm \\( I(-3; 0; 4) \\) và bán kính \\( R = 4 \\) có phương trình là", options: ["A. \\( (x - 3)^2 + y^2 + (z + 4)^2 = 4 \\).", "B. \\( (x - 3)^2 + y^2 + (z + 4)^2 = 16 \\).", "C. \\( (x + 3)^2 + y^2 + (z - 4)^2 = 16 \\).", "D. \\( (x + 3)^2 + y^2 + (z - 4)^2 = 4 \\)."], correct: 2, solution: "Phương trình mặt cầu tâm \\( I(a;b;c) \\), bán kính \\( R \\) là \\( (x-a)^2 + (y-b)^2 + (z-c)^2 = R^2 \\).<br>Thay số: \\( (x - (-3))^2 + (y - 0)^2 + (z - 4)^2 = 4^2 \\Leftrightarrow (x + 3)^2 + y^2 + (z - 4)^2 = 16 \\). Chọn C." },
+                { id: "p1_6", label: "Câu 6:", text: "[NB] Cho hàm số \\( f(x) \\) liên tục trên \\( \\mathbb{R} \\). Gọi \\( S \\) là diện tích hình phẳng giới hạn bởi đồ thị hàm số \\( y = f(x) \\), trục hoành và hai đường thẳng \\( x = -1, x = 2 \\) (như hình vẽ). Mệnh đề nào dưới đây đúng?", image: "6I.png", options: ["A. \\( S = \\int_{-1}^{1} f(x)dx - \\int_{1}^{2} f(x)dx \\).", "B. \\( S = -\\int_{-1}^{1} f(x)dx + \\int_{1}^{2} f(x)dx \\).", "C. \\( S = -\\int_{-1}^{1} f(x)dx - \\int_{1}^{2} f(x)dx \\).", "D. \\( S = \\int_{-1}^{1} f(x)dx + \\int_{1}^{2} f(x)dx \\)."], correct: 0, solution: "Dựa vào đồ thị (hoặc hình vẽ mô phỏng 6I.png), trên khoảng \\( (-1; 1) \\) đồ thị nằm trên trục hoành nên \\( f(x) \\ge 0 \\), trên khoảng \\( (1; 2) \\) đồ thị nằm dưới trục hoành nên \\( f(x) \\le 0 \\).<br>Do đó \\( S = \\int_{-1}^{2} |f(x)|dx = \\int_{-1}^{1} |f(x)|dx + \\int_{1}^{2} |f(x)|dx = \\int_{-1}^{1} f(x)dx - \\int_{1}^{2} f(x)dx \\). Chọn A." },
+                { id: "p1_7", label: "Câu 7:", text: "[NB] Trong không gian \\( Oxyz \\), vectơ nào dưới đây là một vectơ chỉ phương của đường thẳng đi qua hai điểm \\( M(2; 3; -1) \\) và \\( N(4; 5; 3) \\)?", options: ["A. \\( \\overrightarrow{u_4} = (1; 1; 1) \\).", "B. \\( \\overrightarrow{u_3} = (1; 1; 2) \\).", "C. \\( \\overrightarrow{u_1} = (3; 4; 1) \\).", "D. \\( \\overrightarrow{u_2} = (3; 4; 2) \\)."], correct: 1, solution: "Đường thẳng đi qua M, N nhận vectơ \\( \\overrightarrow{MN} \\) làm một VTCP.<br>\\( \\overrightarrow{MN} = (4-2; 5-3; 3-(-1)) = (2; 2; 4) \\).<br>Chọn vectơ cùng phương với \\( \\overrightarrow{MN} \\) là \\( \\overrightarrow{u_3} = \\frac{1}{2}\\overrightarrow{MN} = (1; 1; 2) \\). Chọn B." },
+                { id: "p1_8", label: "Câu 8:", text: "[TH] Trong không gian \\( Oxyz \\), cho mặt cầu \\( (S) \\) có phương trình \\( x^2 + y^2 + z^2 + 6x - 8z + 9 = 0 \\). Khẳng định nào sau đây là <b>sai</b>?", options: ["A. \\( (S) \\) đi qua điểm \\( M(-3; 0; 0) \\).", "B. \\( (S) \\) có bán kính \\( R = 4 \\).", "C. \\( (S) \\) có tâm \\( I(3; 0; -4) \\).", "D. \\( (S) : (x + 3)^2 + y^2 + (z - 4)^2 = 16 \\)."], correct: 2, solution: "Phương trình mặt cầu: \\( x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0 \\).<br>Ta có: \\( -2a = 6 \\Rightarrow a = -3 \\); \\( -2b = 0 \\Rightarrow b = 0 \\); \\( -2c = -8 \\Rightarrow c = 4 \\). Tâm \\( I(-3; 0; 4) \\).<br>Khẳng định C cho tâm \\( I(3; 0; -4) \\) là sai. Chọn C.<br>(Bán kính \\( R = \\sqrt{(-3)^2 + 0^2 + 4^2 - 9} = \\sqrt{16} = 4 \\))." },
+                { id: "p1_9", label: "Câu 9:", text: "[TH] Trong không gian \\( Oxyz \\), cho điểm \\( A(1; 2; 3) \\) và đường thẳng \\( d: \\frac{x - 3}{2} = \\frac{y - 1}{1} = \\frac{z + 7}{-2} \\). Đường thẳng đi qua \\( A \\) và song song với \\( d \\) có phương trình là", options: ["A. \\( \\begin{cases} x = 1 + 2t \\\\ y = 2 + t \\\\ z = 3 - 2t \\end{cases} \\)", "B. \\( \\begin{cases} x = 3 + t \\\\ y = 1 + 2t \\\\ z = -7 + 3t \\end{cases} \\)", "C. \\( \\begin{cases} x = -1 + 2t \\\\ y = -2 + t \\\\ z = -3 - 2t \\end{cases} \\)", "D. \\( \\begin{cases} x = 2 + t \\\\ y = 1 + 2t \\\\ z = -2 + 3t \\end{cases} \\)"], correct: 0, solution: "Đường thẳng cần tìm song song với \\( d \\) nên nhận VTCP của \\( d \\) là \\( \\overrightarrow{u} = (2; 1; -2) \\) làm VTCP.<br>Đường thẳng đi qua \\( A(1; 2; 3) \\) và có VTCP \\( \\overrightarrow{u} = (2; 1; -2) \\) có phương trình tham số: \\( \\begin{cases} x = 1 + 2t \\\\ y = 2 + t \\\\ z = 3 - 2t \\end{cases} \\). Chọn A." },
+                { id: "p1_10", label: "Câu 10:", text: "[TH] Diện tích hình phẳng được gạch chéo trong hình vẽ bên bằng", image: "10I.png", options: ["A. \\( \\frac{9}{4} \\).", "B. 4.", "C. 8.", "D. 6."], correct: 1, solution: "Từ đồ thị (hình 10I.png), ta thấy 2 đường là \\( y = x^3 - 3x^2 + 2 \\) và \\( y = x - 1 \\).<br>Phương trình hoành độ giao điểm: \\( x^3 - 3x^2 + 2 = x - 1 \\Leftrightarrow x^3 - 3x^2 - x + 3 = 0 \\Leftrightarrow x^2(x-3) - (x-3) = 0 \\Leftrightarrow (x-3)(x^2-1) = 0 \\Rightarrow x=-1, x=1, x=3 \\).<br>Phần gạch chéo giới hạn từ \\( x = -1 \\) đến \\( x = 1 \\). Trong khoảng này, đường bậc 3 nằm trên đường thẳng.<br>\\( S = \\int_{-1}^{1} [(x^3 - 3x^2 + 2) - (x - 1)]dx = \\int_{-1}^{1} (x^3 - 3x^2 - x + 3)dx = \\left[ \\frac{x^4}{4} - x^3 - \\frac{x^2}{2} + 3x \\right]_{-1}^{1} \\)<br>\\( = \\left( \\frac{1}{4} - 1 - \\frac{1}{2} + 3 \\right) - \\left( \\frac{1}{4} - (-1) - \\frac{1}{2} - 3 \\right) = \\frac{7}{4} - \\left( -\\frac{9}{4} \\right) = \\frac{16}{4} = 4 \\). Chọn B." },
+                { id: "p1_11", label: "Câu 11:", text: "[TH] Trong không gian \\( Oxyz \\), cho hai mặt phẳng \\( (P): 2x - y - z - 3 = 0 \\) và \\( (Q): x - z - 2 = 0 \\). Góc giữa hai mặt phẳng \\( (P) \\) và \\( (Q) \\) bằng", options: ["A. \\( 30^\\circ \\).", "B. \\( 45^\\circ \\).", "C. \\( 60^\\circ \\).", "D. \\( 90^\\circ \\)."], correct: 0, solution: "VTPT của (P): \\( \\overrightarrow{n_1} = (2; -1; -1) \\). VTPT của (Q): \\( \\overrightarrow{n_2} = (1; 0; -1) \\).<br>\\( \\cos \\alpha = \\frac{|\\overrightarrow{n_1} \\cdot \\overrightarrow{n_2}|}{|\\overrightarrow{n_1}| \\cdot |\\overrightarrow{n_2}|} = \\frac{|2 \\cdot 1 + (-1) \\cdot 0 + (-1) \\cdot (-1)|}{\\sqrt{2^2+(-1)^2+(-1)^2} \\cdot \\sqrt{1^2+0^2+(-1)^2}} = \\frac{3}{\\sqrt{6} \\cdot \\sqrt{2}} = \\frac{3}{\\sqrt{12}} = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2} \\).<br>Suy ra góc \\( \\alpha = 30^\\circ \\). Chọn A." },
+                { id: "p1_12", label: "Câu 12:", text: "[TH] Trong không gian \\( Oxyz \\), phương trình mặt cầu có tâm \\( I(1; 3; 5) \\) và tiếp xúc với mặt phẳng \\( (Oxz) \\) là", options: ["A. \\( (x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 9 \\).", "B. \\( (x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 26 \\).", "C. \\( (x + 1)^2 + (y + 3)^2 + (z + 5)^2 = 26 \\).", "D. \\( (x + 1)^2 + (y + 3)^2 + (z + 5)^2 = 9 \\)."], correct: 0, solution: "Mặt phẳng \\( (Oxz) \\) có phương trình là \\( y = 0 \\).<br>Mặt cầu tiếp xúc với mặt phẳng \\( (Oxz) \\) nên bán kính \\( R = d(I, (Oxz)) = |y_I| = |3| = 3 \\).<br>Phương trình mặt cầu: \\( (x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 3^2 = 9 \\). Chọn A." }
+            ]
+        },
+        part2: {
+            title: "PHẦN II. TRẮC NGHIỆM ĐÚNG - SAI",
+            subtitle: "CÂU HỎI TRẮC NGHIỆM ĐÚNG / SAI",
+            questions: [
+                {
+                    id: "p2_1", label: "Câu 1:", text: "Cho hàm số \\( f(x) = 2x^3 - 1 \\).",
+                    subs: [
+                        { id: "a", text: "(a) \\( \\int f(x)dx = \\frac{x^4}{2} + C \\).", correct: "false" },
+                        { id: "b", text: "(b) Nếu hàm số \\( y = g(x) \\) liên tục trên \\( \\mathbb{R} \\) và thỏa mãn \\( \\int_{-2}^{2} [f(x) + 2g(x)]dx = 15 \\) thì \\( \\int_{-2}^{2} g(x)dx = 19 \\).", correct: "false" },
+                        { id: "c", text: "(c) Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi đồ thị hàm số \\( y = f(x) \\), trục hoành và hai đường thẳng \\( x = 0 \\), \\( x = 1 \\) quanh trục hoành bằng \\( \\frac{5\\pi}{7} \\).", correct: "false" },
+                        { id: "d", text: "(d) Diện tích hình phẳng giới hạn bởi đồ thị hàm số \\( y = f(x) \\), \\( y = x^2 \\) và trục tung bằng \\( \\frac{5}{6} \\).", correct: "true" }
+                    ],
+                    solution: "<b>Lời giải chi tiết Câu 1:</b><br>a) Sai. \\( \\int (2x^3 - 1)dx = \\frac{2x^4}{4} - x + C = \\frac{x^4}{2} - x + C \\).<br>b) Sai. Ta có \\( \\int_{-2}^{2} (2x^3 - 1)dx = [\\frac{x^4}{2} - x]_{-2}^{2} = (8 - 2) - (8 + 2) = -4 \\).<br>Theo đề: \\( -4 + 2\\int_{-2}^{2} g(x)dx = 15 \\Rightarrow 2\\int_{-2}^{2} g(x)dx = 19 \\Rightarrow \\int_{-2}^{2} g(x)dx = \\frac{19}{2} \\neq 19 \\).<br>c) Sai. \\( V = \\pi \\int_{0}^{1} (2x^3 - 1)^2 dx = \\pi \\int_{0}^{1} (4x^6 - 4x^3 + 1)dx = \\pi [\\frac{4x^7}{7} - x^4 + x]_0^1 = \\pi(\\frac{4}{7} - 1 + 1) = \\frac{4\\pi}{7} \\).<br>d) Đúng. Phương trình hoành độ giao điểm: \\( 2x^3 - 1 = x^2 \\Leftrightarrow 2x^3 - x^2 - 1 = 0 \\Leftrightarrow x = 1 \\). Trục tung là \\( x=0 \\).<br>\\( S = \\int_{0}^{1} |2x^3 - x^2 - 1| dx \\). Trên \\( (0;1) \\), \\( 2x^3 - x^2 - 1 < 0 \\).<br>\\( S = \\int_{0}^{1} (-2x^3 + x^2 + 1)dx = [-\\frac{x^4}{2} + \\frac{x^3}{3} + x]_0^1 = -\\frac{1}{2} + \\frac{1}{3} + 1 = \\frac{5}{6} \\)."
+                },
+                {
+                    id: "p2_2", label: "Câu 2:", text: "Trong không gian \\( Oxyz \\), cho hình lăng trụ đứng \\( OBC.O'B'C' \\) có đáy là tam giác \\( OBC \\) vuông tại \\( O \\), biết \\( B(3; 0; 0), C(0; 1; 0), O'(0; 0; 2) \\). Gọi \\( I \\) là trung điểm của \\( B'C' \\).",
+                    subs: [
+                        { id: "a", text: "(a) Phương trình tổng quát của mặt phẳng \\( (O'BC) \\) là \\( 2x + 6y + 3z - 6 = 0 \\).", correct: "true" },
+                        { id: "b", text: "(b) Phương trình tham số của đường thẳng \\( O'B \\) là \\( \\begin{cases} x = -3t \\\\ y = 0 \\\\ z = 2 + 2t \\end{cases} \\).", correct: "true" },
+                        { id: "c", text: "(c) Phương trình chính tắc của đường thẳng đi qua \\( O \\) và vuông góc với mặt phẳng \\( (O'BC) \\) là \\( \\frac{x + 1}{2} = \\frac{y + 3}{6} = \\frac{z}{3} \\).", correct: "false" },
+                        { id: "d", text: "(d) Mặt cầu có tâm \\( I \\) và bán kính \\( OI \\) đi qua điểm \\( C' \\).", correct: "false" }
+                    ],
+                    solution: "<b>Lời giải chi tiết Câu 2:</b> Ta có lăng trụ đứng, \\( O(0;0;0) \\). Điểm \\( B'(3;0;2), C'(0;1;2) \\). Trung điểm \\( I \\) của \\( B'C' \\) là \\( I(1,5; 0,5; 2) \\).<br>a) Đúng. Mp (O'BC) đi qua \\( O'(0;0;2), B(3;0;0), C(0;1;0) \\) có pt đoạn chắn: \\( \\frac{x}{3} + \\frac{y}{1} + \\frac{z}{2} = 1 \\Leftrightarrow 2x + 6y + 3z - 6 = 0 \\).<br>b) Đúng. Đường thẳng O'B qua \\( O'(0;0;2) \\), VTCP \\( \\overrightarrow{O'B} = (3; 0; -2) \\). Hệ PT cho trong đề có VTCP \\( (-3; 0; 2) \\) cùng phương, và tại \\( t=0 \\) ra \\( (0;0;2) \\) trùng O'. Nên pt đúng.<br>c) Sai. Đường thẳng qua \\( O(0;0;0) \\) vuông góc \\( (O'BC) \\) nhận VTPT \\( (2;6;3) \\) làm VTCP. PT phải là \\( \\frac{x}{2} = \\frac{y}{6} = \\frac{z}{3} \\). PT trong đề đi qua điểm \\( (-1; -3; 0) \\), điểm này không thuộc đường thẳng trên.<br>d) Sai. \\( R = OI = \\sqrt{1,5^2 + 0,5^2 + 2^2} = \\sqrt{6,5} \\). Khoảng cách \\( IC' = \\sqrt{(0-1,5)^2 + (1-0,5)^2 + (2-2)^2} = \\sqrt{2,5} \\neq R \\). Nên (S) không qua C'."
+                }
+            ]
+        },
+        part3: {
+            title: "PHẦN III. TRẢ LỜI NGẮN",
+            subtitle: "TRẢ LỜI NGẮN",
+            scorePerQuestion: 0.5,
+            questions: [
+                { id: "p3_1", label: "Câu 1:", text: "Biết \\( \\int_{0}^{\\frac{\\pi}{3}} (2\\sin x + \\cos x)dx = \\frac{a + b\\sqrt{3}}{2} \\). Tính giá trị của \\( S = a + b \\).", correct: "3", solution: "Ta có: \\( \\int_{0}^{\\frac{\\pi}{3}} (2\\sin x + \\cos x)dx = [-2\\cos x + \\sin x]_0^{\\frac{\\pi}{3}} = \\left(-2\\cos\\frac{\\pi}{3} + \\sin\\frac{\\pi}{3}\\right) - (-2\\cos 0 + \\sin 0) \\)<br>\\( = \\left(-2 \\cdot \\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\right) - (-2 \\cdot 1 + 0) = -1 + \\frac{\\sqrt{3}}{2} + 2 = 1 + \\frac{\\sqrt{3}}{2} = \\frac{2 + \\sqrt{3}}{2} \\).<br>Suy ra \\( a = 2, b = 1 \\). Vậy \\( S = a + b = 3 \\)." },
+                { id: "p3_2", label: "Câu 2:", text: "Trong không gian \\( Oxyz \\), cho hai điểm \\( A(1; -1; -2), B(0; -3; -1) \\) và mặt phẳng \\( (P): 2x + 4y - 2z + 23 = 0 \\). Tính góc giữa đường thẳng \\( AB \\) và mặt phẳng \\( (P) \\). (Đơn vị độ).", correct: "90", solution: "VTCP của đt AB: \\( \\overrightarrow{AB} = (-1; -2; 1) \\).<br>VTPT của mp (P): \\( \\overrightarrow{n} = (2; 4; -2) \\).<br>Ta thấy \\( \\overrightarrow{n} = -2\\overrightarrow{AB} \\), do đó đường thẳng AB vuông góc với mặt phẳng (P).<br>Góc giữa đường thẳng và mặt phẳng bằng \\( 90^\\circ \\)." },
+                { id: "p3_3", label: "Câu 3:", text: "Trong không gian \\( Oxyz \\), mặt cầu có tâm \\( I \\) nằm trên trục \\( Ox \\) và đi qua hai điểm \\( A(1; 2; 3), B(4; -6; 2) \\) có bán kính bằng bao nhiêu?", correct: "7", solution: "Tâm \\( I \\in Ox \\Rightarrow I(a; 0; 0) \\).<br>Mặt cầu qua A, B nên \\( IA = IB \\Leftrightarrow IA^2 = IB^2 \\)<br>\\( (1 - a)^2 + (2 - 0)^2 + (3 - 0)^2 = (4 - a)^2 + (-6 - 0)^2 + (2 - 0)^2 \\)<br>\\( 1 - 2a + a^2 + 4 + 9 = 16 - 8a + a^2 + 36 + 4 \\)<br>\\( -2a + 14 = -8a + 56 \\Leftrightarrow 6a = 42 \\Leftrightarrow a = 7 \\). Tâm \\( I(7; 0; 0) \\).<br>Bán kính \\( R = IA = \\sqrt{(1 - 7)^2 + 2^2 + 3^2} = \\sqrt{36 + 4 + 9} = \\sqrt{49} = 7 \\)." },
+                { id: "p3_4", label: "Câu 4:", text: "Một chiếc hộp chứa 50 viên bi, trong đó có 30 viên bi màu xanh và 20 viên bi màu đỏ, các viên bi có kích thước và khối lượng giống nhau. Sau khi kiểm tra, người ta thấy có 70% số viên bi màu xanh được đánh số và 60% số viên bi màu đỏ được đánh số, những viên bi còn lại không được đánh số. Lấy ngẫu nhiên một viên bi từ hộp đó. Biết rằng viên bi lấy ra được đánh số, xác suất để viên bi đó có màu xanh bằng bao nhiêu (kết quả làm tròn đến hàng phần trăm).", correct: "0.64", solution: "Số bi xanh được đánh số: \\( 30 \\times 70\\% = 21 \\) viên.<br>Số bi đỏ được đánh số: \\( 20 \\times 60\\% = 12 \\) viên.<br>Tổng số bi được đánh số: \\( 21 + 12 = 33 \\) viên.<br>Gọi A là biến cố \"viên bi lấy ra được đánh số\", B là biến cố \"viên bi màu xanh\". Cần tính \\( P(B|A) \\).<br>\\( P(B|A) = \\frac{n(A \\cap B)}{n(A)} = \\frac{21}{33} = \\frac{7}{11} \\approx 0.6363... \\)<br>Làm tròn đến hàng phần trăm: 0.64." }
+            ]
+        },
+        part4: {
+            title: "PHẦN IV. TỰ LUẬN",
+            subtitle: "TỰ LUẬN",
+            scorePerQuestion: 0.5,
+            questions: [
+                { id: "p4_1", label: "Câu 1:", text: "Tính thể tích \\( V \\) của vật thể nằm giữa hai mặt phẳng \\( x = 0 \\) và \\( x = 9 \\), biết rằng thiết diện của vật thể cắt bởi mặt phẳng vuông góc với trục \\( Ox \\) tại điểm có hoành độ \\( x \\) (\\( 0 \\le x \\le 9 \\)) là một hình tròn có bán kính là \\( 1 - \\frac{\\sqrt{x}}{4} \\).", solution: "<b>Lời giải:</b><br>Diện tích thiết diện: \\( S(x) = \\pi R^2 = \\pi \\left(1 - \\frac{\\sqrt{x}}{4}\\right)^2 = \\pi \\left(1 - \\frac{\\sqrt{x}}{2} + \\frac{x}{16}\\right) \\).<br>Thể tích: \\( V = \\int_{0}^{9} S(x)dx = \\pi \\int_{0}^{9} \\left(1 - \\frac{x^{1/2}}{2} + \\frac{x}{16}\\right) dx \\)<br>\\( V = \\pi \\left[ x - \\frac{1}{2} \\cdot \\frac{x^{3/2}}{3/2} + \\frac{x^2}{32} \\right]_0^9 = \\pi \\left[ x - \\frac{x\\sqrt{x}}{3} + \\frac{x^2}{32} \\right]_0^9 \\)<br>\\( V = \\pi \\left( 9 - \\frac{9\\cdot 3}{3} + \\frac{81}{32} \\right) = \\pi \\left( 9 - 9 + \\frac{81}{32} \\right) = \\frac{81\\pi}{32} \\)." },
+                { id: "p4_2", label: "Câu 2:", text: "Trong không gian \\( Oxyz \\), cho điểm \\( A(2; 3; 1) \\) và đường thẳng \\( d: \\begin{cases} x = -2 - t \\\\ y = 2 + t \\\\ z = 2t \\end{cases} \\). Viết phương trình mặt phẳng \\( (\\alpha) \\) đi qua điểm \\( A \\) và chứa đường thẳng \\( d \\).", solution: "<b>Lời giải:</b><br>Đường thẳng \\( d \\) đi qua điểm \\( M(-2; 2; 0) \\) và có VTCP \\( \\overrightarrow{u} = (-1; 1; 2) \\).<br>Ta có \\( \\overrightarrow{AM} = (-4; -1; -1) \\).<br>Vì mp \\( (\\alpha) \\) chứa \\( d \\) và điểm \\( A \\) nên nhận \\( \\overrightarrow{u} \\) và \\( \\overrightarrow{AM} \\) làm cặp VTCP. VTPT của mp \\( (\\alpha) \\) là:<br>\\( \\overrightarrow{n} = [\\overrightarrow{u}, \\overrightarrow{AM}] = (1(-1) - 2(-1); 2(-4) - (-1)(-1); (-1)(-1) - 1(-4)) = (1; -9; 5) \\).<br>Phương trình mp \\( (\\alpha) \\) đi qua \\( A(2; 3; 1) \\) có VTPT \\( (1; -9; 5) \\):<br>\\( 1(x - 2) - 9(y - 3) + 5(z - 1) = 0 \\Leftrightarrow x - 9y + 5z + 20 = 0 \\)." },
+                { id: "p4_3", label: "Câu 3:", text: "Một hộp chứa 1 quả bóng màu xanh và 5 quả bóng màu đỏ. Các quả bóng có cùng kích thước và khối lượng. Bạn Việt chọn ra ngẫu nhiên 2 quả bóng từ hộp, xem màu rồi bỏ ra ngoài. Sau đó bạn Nam chọn tiếp ra 1 quả bóng từ hộp. Tính xác suất của biến cố \"các quả bóng được chọn cùng màu\".", solution: "<b>Lời giải:</b><br>Biến cố \"các quả bóng được chọn cùng màu\" tức là cả 2 quả của Việt và 1 quả của Nam đều cùng màu.<br>- TH1: Tất cả cùng màu xanh. Điều này không thể xảy ra vì hộp chỉ có 1 quả bóng xanh, không đủ để Việt lấy 2 quả.<br>- TH2: Tất cả cùng màu đỏ. Tức là Việt lấy 2 quả đỏ, sau đó Nam lấy 1 quả đỏ.<br>+ Xác suất Việt lấy 2 quả đỏ từ hộp (1X, 5Đ): \\( P_1 = \\frac{C_5^2}{C_6^2} = \\frac{10}{15} = \\frac{2}{3} \\).<br>+ Sau khi Việt lấy 2 quả đỏ và để ra ngoài, hộp còn lại 1 quả xanh và 3 quả đỏ (tổng 4 quả).<br>+ Xác suất Nam lấy 1 quả đỏ từ hộp lúc này: \\( P_2 = \\frac{C_3^1}{C_4^1} = \\frac{3}{4} \\).<br>Xác suất chung cho TH2 (và cũng là xác suất cần tìm) là: \\( P = P_1 \\cdot P_2 = \\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{1}{2} = 0.5 \\)." } // Note: original prompt said "xem màu rồi bỏ ra ngoài", logic updated.
+            ]
+        }
+    };
+
+    // --- RENDER GIAO DIỆN ---
+    function renderQuiz() {
+        const container = document.getElementById('quiz-content');
+        let html = '';
+
+        // Part 1
+        html += `<h2 class="text-xl font-bold text-red-700 uppercase mb-2 border-b-2 border-green-800 pb-1">${examData.part1.title}</h2>`;
+        html += `<h3 class="text-center font-bold bg-green-100 py-1 mb-6 border-y-2 border-green-800">${examData.part1.subtitle}</h3>`;
+        examData.part1.questions.forEach((q, index) => {
+            html += `
+                <div class="mb-8" id="container_${q.id}">
+                    <div class="flex gap-2">
+                        <span class="font-bold whitespace-nowrap">${q.label}</span>
+                        <span>${q.text}</span>
+                    </div>
+                    ${q.image ? `<div class="my-4"><img src="${q.image}" alt="Hình ảnh câu hỏi" class="max-w-md mx-auto" onerror="this.onerror=null; this.outerHTML='<div class=\\'placeholder-img mx-auto\\'>[Hình ảnh ${q.image} hiển thị ở đây]</div>';"></div>` : ''}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3 ml-12">
+                        ${q.options.map((opt, i) => `
+                            <div>
+                                <input type="radio" name="${q.id}" id="${q.id}_${i}" value="${i}" class="hidden radio-custom" onchange="saveData()">
+                                <label for="${q.id}_${i}" class="cursor-pointer flex items-start gap-2 p-2 rounded hover:bg-gray-100 transition">
+                                    <div class="w-4 h-4 mt-1 border border-gray-400 rounded-full flex-shrink-0 flex items-center justify-center custom-radio-ui"></div>
+                                    <span>${opt}</span>
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div id="sol_${q.id}" class="solution-box">${q.solution}</div>
+                </div>`;
+        });
+
+        // Part 2
+        html += `<h2 class="text-xl font-bold text-red-700 uppercase mt-12 mb-2 border-b-2 border-green-800 pb-1">${examData.part2.title}</h2>`;
+        html += `<h3 class="text-center font-bold bg-green-100 py-1 mb-6 border-y-2 border-green-800">${examData.part2.subtitle}</h3>`;
+        examData.part2.questions.forEach((q, index) => {
+            html += `
+                <div class="mb-10" id="container_${q.id}">
+                    <div class="flex gap-2 font-bold text-red-700 mb-4">
+                        <span class="whitespace-nowrap">${q.label}</span>
+                        <span class="text-black font-normal">${q.text}</span>
+                    </div>
+                    <table class="w-full border-collapse border border-gray-400">
+                        <thead>
+                            <tr class="bg-blue-50 text-blue-900">
+                                <th class="border border-gray-400 p-2 text-left">Mệnh đề</th>
+                                <th class="border border-gray-400 p-2 w-20 text-center">Đúng</th>
+                                <th class="border border-gray-400 p-2 w-20 text-center">Sai</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${q.subs.map(sub => `
+                                <tr>
+                                    <td class="border border-gray-400 p-3">${sub.text}</td>
+                                    <td class="border border-gray-400 p-2 text-center align-middle">
+                                        <input type="radio" name="${q.id}_${sub.id}" value="true" class="w-5 h-5 cursor-pointer" onchange="saveData()">
+                                    </td>
+                                    <td class="border border-gray-400 p-2 text-center align-middle">
+                                        <input type="radio" name="${q.id}_${sub.id}" value="false" class="w-5 h-5 cursor-pointer" onchange="saveData()">
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    <div id="sol_${q.id}" class="solution-box">${q.solution}</div>
+                </div>`;
+        });
+
+        // Part 3
+        html += `<h2 class="text-xl font-bold text-red-700 uppercase mt-12 mb-2 border-b-2 border-green-800 pb-1">${examData.part3.title}</h2>`;
+        html += `<h3 class="text-center font-bold bg-green-100 py-1 mb-6 border-y-2 border-green-800">${examData.part3.subtitle}</h3>`;
+        examData.part3.questions.forEach(q => {
+            html += `
+                <div class="mb-8" id="container_${q.id}">
+                    <div class="flex gap-2">
+                        <span class="font-bold text-red-700 whitespace-nowrap">${q.label}</span>
+                        <span>${q.text}</span>
+                    </div>
+                    <div class="mt-3 flex items-center gap-4 ml-12">
+                        <span class="font-bold border border-black px-3 py-1 bg-gray-100">Điền đáp số:</span>
+                        <input type="text" id="${q.id}" class="border-2 border-black w-48 p-1 text-center font-bold text-lg focus:outline-none focus:border-blue-500" placeholder="..." oninput="saveData()">
+                    </div>
+                    <div id="sol_${q.id}" class="solution-box">${q.solution}</div>
+                </div>`;
+        });
+
+        // Part 4
+        html += `<h2 class="text-xl font-bold text-red-700 uppercase mt-12 mb-2 border-b-2 border-green-800 pb-1">${examData.part4.title}</h2>`;
+        html += `<h3 class="text-center font-bold bg-green-100 py-1 mb-6 border-y-2 border-green-800">${examData.part4.subtitle}</h3>`;
+        examData.part4.questions.forEach(q => {
+            html += `
+                <div class="mb-8" id="container_${q.id}">
+                    <div class="flex gap-2 mb-3">
+                        <span class="font-bold text-red-700 whitespace-nowrap">${q.label}</span>
+                        <span>${q.text}</span>
+                    </div>
+                    <textarea id="${q.id}" class="w-full border-2 border-gray-300 p-4 rounded focus:outline-none focus:border-blue-500" rows="6" placeholder="Nhập bài làm của bạn vào đây..." oninput="saveData()"></textarea>
+                    <div id="sol_${q.id}" class="solution-box">${q.solution}</div>
+                </div>`;
+        });
+
+        container.innerHTML = html;
+        addCustomRadioStyles();
+        loadData();
+
+        // Yêu cầu MathJax render công thức toán học sau khi nội dung đã được chèn vào
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        } else {
+            // Đề phòng trường hợp thư viện MathJax tải chậm
+            setTimeout(() => {
+                if (window.MathJax) MathJax.typesetPromise();
+            }, 1000);
+        }
+    }
+
+    function addCustomRadioStyles() {
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .radio-custom:checked + label .custom-radio-ui {
+                background-color: #1e3a8a;
+                border-color: #1e3a8a;
+                box-shadow: inset 0 0 0 3px white;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // --- LƯU TRỮ VÀ TẢI TRẠNG THÁI (LOCALSTORAGE) ---
+    function saveData() {
+        const data = {};
+        // Part 1
+        examData.part1.questions.forEach(q => {
+            const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+            if (selected) data[q.id] = selected.value;
+        });
+        // Part 2
+        examData.part2.questions.forEach(q => {
+            q.subs.forEach(sub => {
+                const selected = document.querySelector(`input[name="${q.id}_${sub.id}"]:checked`);
+                if (selected) data[`${q.id}_${sub.id}`] = selected.value;
+            });
+        });
+        // Part 3
+        examData.part3.questions.forEach(q => {
+            data[q.id] = document.getElementById(q.id).value;
+        });
+        // Part 4
+        examData.part4.questions.forEach(q => {
+            data[q.id] = document.getElementById(q.id).value;
+        });
+
+        localStorage.setItem('math_quiz_de2', JSON.stringify(data));
+        
+        const statusEl = document.getElementById('save-status');
+        statusEl.innerText = "Đang lưu...";
+        setTimeout(() => { statusEl.innerText = "Đã lưu tự động"; }, 500);
+    }
+
+    function loadData() {
+        const saved = localStorage.getItem('math_quiz_de2');
+        if (!saved) return;
+        const data = JSON.parse(saved);
+
+        examData.part1.questions.forEach(q => {
+            if (data[q.id] !== undefined) {
+                const radio = document.getElementById(`${q.id}_${data[q.id]}`);
+                if (radio) radio.checked = true;
+            }
+        });
+
+        examData.part2.questions.forEach(q => {
+            q.subs.forEach(sub => {
+                const key = `${q.id}_${sub.id}`;
+                if (data[key] !== undefined) {
+                    const radio = document.querySelector(`input[name="${key}"][value="${data[key]}"]`);
+                    if (radio) radio.checked = true;
+                }
+            });
+        });
+
+        examData.part3.questions.forEach(q => {
+            if (data[q.id] !== undefined) document.getElementById(q.id).value = data[q.id];
+        });
+
+        examData.part4.questions.forEach(q => {
+            if (data[q.id] !== undefined) document.getElementById(q.id).value = data[q.id];
+        });
+    }
+
+    // --- CHẤM ĐIỂM VÀ HIỂN THỊ KẾT QUẢ ---
+    function confirmSubmit() {
+        if (confirm("Bạn có chắc chắn muốn kết thúc bài làm và chấm điểm không?")) {
+            submitQuiz();
+        }
+    }
+
+    function submitQuiz() {
+        let totalScore = 0;
+        let detailsHtml = "";
+
+        // Chấm Phần 1
+        examData.part1.questions.forEach(q => {
+            const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+            let isCorrect = false;
+            if (selected && parseInt(selected.value) === q.correct) {
+                totalScore += examData.part1.scorePerQuestion; // 0.25
+                isCorrect = true;
+            }
+            
+            // UI Update
+            const solBox = document.getElementById(`sol_${q.id}`);
+            let mark = isCorrect ? `<span class="correct-text">Đúng (+0.25đ)</span>` : (selected ? `<span class="wrong-text">Sai</span>` : `<span class="text-yellow-600 font-bold">Chưa làm</span>`);
+            solBox.innerHTML = `<div class="mb-2 border-b pb-2">Trạng thái: ${mark}</div>` + solBox.innerHTML;
+            solBox.classList.add('show');
+            
+            // Highlight options
+            q.options.forEach((_, i) => {
+                const label = document.querySelector(`label[for="${q.id}_${i}"]`);
+                if (i === q.correct) label.classList.add('bg-green-200', 'font-bold');
+                if (selected && parseInt(selected.value) === i && i !== q.correct) label.classList.add('bg-red-200');
+            });
+            
+            // Disable inputs
+            document.getElementsByName(q.id).forEach(el => el.disabled = true);
+        });
+
+        // Chấm Phần 2
+        examData.part2.questions.forEach(q => {
+            let correctSubs = 0;
+            q.subs.forEach(sub => {
+                const selected = document.querySelector(`input[name="${q.id}_${sub.id}"]:checked`);
+                if (selected && selected.value === sub.correct) {
+                    correctSubs++;
+                }
+            });
+
+            let qScore = 0;
+            if (correctSubs === 4) qScore = 1.0;
+            else if (correctSubs === 3) qScore = 0.5;
+            else if (correctSubs === 2) qScore = 0.25;
+            else if (correctSubs === 1) qScore = 0.1;
+            
+            totalScore += qScore;
+
+            // UI Update
+            const solBox = document.getElementById(`sol_${q.id}`);
+            solBox.innerHTML = `<div class="mb-2 border-b pb-2">Số ý đúng: <span class="font-bold text-blue-800">${correctSubs}/4</span>. Điểm đạt: <span class="font-bold text-red-600">+${qScore}đ</span></div>` + solBox.innerHTML;
+            solBox.classList.add('show');
+
+            q.subs.forEach(sub => {
+                document.getElementsByName(`${q.id}_${sub.id}`).forEach(el => el.disabled = true);
+            });
+        });
+
+        // Chấm Phần 3
+        examData.part3.questions.forEach(q => {
+            const inputVal = document.getElementById(q.id).value.trim().replace(',', '.'); // Convert comma to dot
+            let isCorrect = (inputVal === q.correct);
+            if (isCorrect) totalScore += examData.part3.scorePerQuestion; // 0.5
+
+            // UI Update
+            const solBox = document.getElementById(`sol_${q.id}`);
+            let mark = isCorrect ? `<span class="correct-text">Đúng (+0.5đ)</span>` : (inputVal ? `<span class="wrong-text">Sai (Đáp án đúng: ${q.correct})</span>` : `<span class="text-yellow-600 font-bold">Chưa làm (Đáp án đúng: ${q.correct})</span>`);
+            solBox.innerHTML = `<div class="mb-2 border-b pb-2">Trạng thái: ${mark}</div>` + solBox.innerHTML;
+            solBox.classList.add('show');
+            document.getElementById(q.id).disabled = true;
+        });
+
+        // Chấm Phần 4 (Tự luận - Giả định hệ thống auto-mark 0 điểm, giáo viên chấm sau, nhưng prompt y/c "mỗi câu 0.5 điểm" nên tớ sẽ tính điểm nếu có làm/nhập text)
+        // Lưu ý: Tự luận khó chấm tự động chính xác. Chấm điểm nếu có text (mô phỏng).
+        examData.part4.questions.forEach(q => {
+            const inputVal = document.getElementById(q.id).value.trim();
+            let isAnswered = inputVal.length > 5; // Có nhập nội dung
+            
+            // UI Update
+            const solBox = document.getElementById(`sol_${q.id}`);
+            // Không cộng trực tiếp điểm tự luận vào tổng tự động vì không chấm máy được, hiển thị thông báo chờ chấm.
+            // Nhưng vì bạn yêu cầu barem cụ thể, tạm thời sẽ chỉ hiển thị đáp án.
+            solBox.innerHTML = `<div class="mb-2 border-b pb-2 text-blue-700 font-bold">Phần tự luận cần giáo viên chấm điểm trực tiếp. (Tối đa 0.5đ/câu)</div>` + solBox.innerHTML;
+            solBox.classList.add('show');
+            document.getElementById(q.id).disabled = true;
+        });
+
+        // Hiển thị điểm (Tính phần trắc nghiệm P1, P2, P3)
+        // Điểm tối đa P1(3đ) + P2(2đ) + P3(2đ) = 7 điểm. Tự luận 1.5đ. Tổng 8.5đ.
+        const scoreDisplay = document.getElementById('final-score');
+        scoreDisplay.innerHTML = `Điểm Trắc nghiệm: ${totalScore.toFixed(2)} / 7.00`;
+        scoreDisplay.classList.remove('hidden');
+        
+        document.getElementById('submit-btn').classList.add('hidden');
+        document.getElementById('save-status').innerText = "Đã nộp bài";
+
+        // Yêu cầu MathJax render lại phần lời giải vừa hiện
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+        
+        // Cuộn lên đầu
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- KHỞI TẠO ---
+    window.onload = renderQuiz;
+
+</script>
+
+</body>
+</html>
